@@ -1959,7 +1959,7 @@ body.dark .appointment__control {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background: #fcc773;
+    background: #8bd19b;
 }
 
 .quote-chat-panel__badge {
@@ -1974,112 +1974,21 @@ body.dark .appointment__control {
 }
 
 .quote-chat {
-    display: flex;
-    min-height: 390px;
-    flex: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.75rem;
+    min-width: 0;
+}
+
+.quote-chat__embed {
+    width: 100%;
+    height: min(680px, 75vh);
+    min-height: 540px;
     background-color: #e8efe9;
 }
 
-.quote-chat__date {
-    align-self: center;
-    margin: 0 0 1.5rem;
-    padding: 0.4rem 0.65rem;
-    border: 1px solid #d6e0d8;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.9);
-    color: #64736a;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-}
-
-.quote-chat__welcome {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-    max-width: 100%;
-}
-
-.quote-chat__avatar {
-    flex-basis: 2rem;
-    width: 2rem;
-    height: 2rem;
-}
-
-.quote-chat__message {
-    max-width: 390px;
-    padding: 0.9rem 1rem;
-    border: 1px solid #e2e8e3;
-    border-radius: 0 0.9rem 0.9rem 0.9rem;
-    background: #fff;
-    box-shadow: 0 5px 16px rgba(31, 41, 51, 0.04);
-}
-
-.quote-chat__message p {
-    margin: 0;
-    color: #52645b;
-    font-size: 0.92rem;
-    line-height: 1.55;
-}
-
-.quote-chat__message p + p {
-    margin-top: 0.5rem;
-}
-
-.quote-chat__suggestions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1.1rem 0 0 2.65rem;
-}
-
-.quote-chat__suggestions span {
-    padding: 0.4rem 0.65rem;
-    border: 1px solid #d6e0d8;
-    border-radius: 999px;
-    background: #fff;
-    color: #52645b;
-    font-size: 0.75rem;
-}
-
-.quote-composer {
-    display: flex;
-    gap: 0.65rem;
-    padding: 1rem 1.5rem 0;
-}
-
-.quote-composer input {
-    min-width: 0;
-    flex: 1;
-    padding: 0.8rem 0.9rem;
-    border: 1px solid #d6e0d8;
-    border-radius: 0.6rem;
-    background: #f3f5f3;
-    color: #64736a;
-    font: inherit;
-}
-
-.quote-composer input:disabled {
-    cursor: not-allowed;
-    opacity: 1;
-}
-
-.quote-composer button {
-    padding: 0.75rem 1rem;
+.quote-chat__embed iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
     border: 0;
-    border-radius: 0.6rem;
-    background: #1e302b;
-    color: #fff;
-    font: inherit;
-    font-weight: 700;
-}
-
-.quote-composer button:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
 }
 
 .quote-chat-panel__disclaimer {
@@ -2173,36 +2082,14 @@ body.dark .quote-chat {
     background-color: #1d2b36;
 }
 
-body.dark .quote-chat__date,
-body.dark .quote-chat__message,
-body.dark .quote-chat__suggestions span {
-    border-color: #405365;
-    background: #243442;
-    color: #c1ccd6;
-}
-
-body.dark .quote-chat__message p {
-    color: #c1ccd6;
-}
-
-body.dark .quote-composer input {
-    border-color: #607386;
-    background: #1d2b36;
-    color: #c1ccd6;
-}
-
-body.dark .quote-composer input::placeholder {
-    color: #c1ccd6;
-}
-
 @media (max-width: 760px) {
     .quote-content {
         grid-template-columns: 1fr;
         gap: 1rem;
     }
 
-    .quote-chat {
-        min-height: 280px;
+    .quote-chat__embed {
+        height: min(680px, 75vh);
     }
 
     .quote-info-panel {
@@ -2248,17 +2135,9 @@ body.dark .quote-composer input::placeholder {
         font-size: 0.65rem;
     }
 
-    .quote-chat {
-        min-height: 250px;
-        padding: 1rem;
-    }
-
-    .quote-chat__suggestions {
-        margin-left: 0;
-    }
-
-    .quote-composer {
-        padding: 0.8rem 0.8rem 0;
+    .quote-chat__embed {
+        height: 620px;
+        min-height: 520px;
     }
 
     .quote-chat-panel__disclaimer {

@@ -42,7 +42,7 @@
                 <span class="quote-info-panel__label">A simple place to start</span>
                 <h2 class="quote-section-title">A quote that puts your pet first.</h2>
                 <p class="quote-info-panel__intro">
-                    Every pet is different. Doctor Anna can help you explore care options and learn what goes into an estimate. Chat will be available soon.
+                    Every pet is different. Chat with Doctor Anna to explore care options and learn what can affect an estimate.
                 </p>
 
                 <ol class="quote-steps">
@@ -82,36 +82,25 @@
                         <h2 id="quote-chat-title">Chat with Doctor Anna</h2>
                         <span class="quote-chat-panel__status">
                             <span class="quote-chat-panel__status-dot" aria-hidden="true"></span>
-                            Not connected yet
+                            Available now
                         </span>
                     </div>
-                    <span class="quote-chat-panel__badge">Coming soon</span>
+                    <span class="quote-chat-panel__badge">AI assistant</span>
                 </div>
 
-                <div class="quote-chat" id="quote-agent-mount" data-agent-mount="doctor-anna" aria-label="Doctor Anna chat">
-                    <div class="quote-chat__date">MEET DOCTOR ANNA</div>
-                    <div class="quote-chat__welcome">
-                        <img class="quote-chat__avatar" src="../assets/images/fe7-annapng.png" alt="Photo of a veterinarian with a dog">
-                        <div class="quote-chat__message">
-                            <p>Doctor Anna is an AI assistant that can help you explore veterinary services and understand what may affect your pet’s care estimate.</p>
-                            <p>She can’t diagnose or replace advice from your veterinarian. Chat with Doctor Anna will be available soon.</p>
-                        </div>
-                    </div>
-
-                    <div class="quote-chat__suggestions" aria-label="Example topics">
-                        <span>Wellness visits</span>
-                        <span>Vaccinations</span>
-                        <span>Dental care</span>
-                    </div>
+                <div class="quote-chat__embed">
+                    <iframe
+                        id="JotFormIFrame-01a1c2fefc0870028fcaf18ec634458203d4"
+                        title="Chat with Doctor Anna"
+                        src="https://agent.jotform.com/01a1c2fefc0870028fcaf18ec634458203d4?embedMode=iframe&amp;autofocus=0&amp;background=1&amp;shadow=1"
+                        allow="fullscreen"
+                        loading="lazy">
+                    </iframe>
                 </div>
 
-                <form class="quote-composer" aria-label="Chat with Doctor Anna">
-                    <label class="quote-visually-hidden" for="quote-message">Your message to Doctor Anna</label>
-                    <input id="quote-message" type="text" placeholder="Chat with Doctor Anna (coming soon)" disabled aria-describedby="quote-chat-status">
-                    <button type="button" disabled aria-label="Send message">Send</button>
-                </form>
                 <p class="quote-chat-panel__disclaimer" id="quote-chat-status">
-                    Chat is not available yet. For help today, <a href="./contact.html">contact our team</a>.
+                    Doctor Anna is an AI assistant and does not replace advice from your veterinarian.
+                    For urgent or emergency concerns, call our clinic at <a href="tel:+15551234567">(555) 123-4567</a>.
                 </p>
             </section>
         </section>
@@ -120,6 +109,13 @@
     <footer class="quote-footer">
         <p>&copy; 2026 Barkhaven. All rights reserved.</p>
     </footer>
+    <script src="https://cdn.jotfor.ms/s/umd/5b2754ca5d8/for-form-embed-handler.js"></script>
+    <script>
+        window.jotformEmbedHandler(
+            "iframe[id='JotFormIFrame-01a1c2fefc0870028fcaf18ec634458203d4']",
+            "https://www.jotform.com"
+        );
+    </script>
     <script src="../js/theme.js"></script>
 </body>
 </html>
