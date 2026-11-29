@@ -1,6 +1,6 @@
-const form = document.querySelector(".login-form");
 
-const errorbox = document.getElementById("form-error");
+const form = document.getElementById("login-form");
+const errorbox = document.getElementById("login-error");
 
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
