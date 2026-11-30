@@ -141,6 +141,19 @@ h3 {font-size: 1rem;}
     gap: 2rem;
 }
 
+.l-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.l-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+}
+
 .l-center--page {
     min-height: 100dvh;
     padding-block: 6rem 3rem; /* top padding clears the fixed header */
@@ -246,7 +259,7 @@ h3 {font-size: 1rem;}
 }
 
 .headline__title {
-      
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
 }
 
 .headline__text {
@@ -365,6 +378,22 @@ h3 {font-size: 1rem;}
 
 .media-cover--muted {
     filter: contrast(0.9) saturate(1) brightness(0.9);
+}
+
+.media-cover--wide {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.media-cover--rounded {
+    border-radius: 0.5em;
+}
+
+.media-cover--circle {
+    width: var(--media-size, 3.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
 }
    
 .site-header {
@@ -654,6 +683,35 @@ h3 {font-size: 1rem;}
 .card__list--columns {
     grid-template-columns: repeat(2, 1fr);
     column-gap: 1em;
+}
+
+.card__author {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+}
+
+.carousel {
+    --swiper-theme-color: var(--color-primary);
+
+    position: relative;
+    width: 100%;
+    padding: 2rem 4rem 4rem;
+}
+
+.carousel__viewport {
+    width: 100%;
+}
+
+.carousel__slide {
+    display: grid;      /* lets the card stretch to equal slide height */
+    height: auto;
+}
+
+@media (max-width: 700px) {
+    .carousel {
+        padding-inline: 2.5rem;
+    }
 }
 
 /* ==========================================
