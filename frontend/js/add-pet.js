@@ -59,7 +59,7 @@ petForm.addEventListener('submit', async (event) => {
     try{
         const response = await fetch('/api/pets' , {
             method: "POST",
-            headers: { 'Content-type' : 'applicaiton/json'},
+            headers: { 'Content-type' : 'application/json'},
             body: JSON.stringify(data)
         });
         
