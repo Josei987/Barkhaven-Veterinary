@@ -77,32 +77,16 @@ public class Pet {
      *
      * @return ownerName
      */
-    public User getOwnerName() {
-        return ownerName;
+    public User getOwner() {
+        return owner;
     }
 
     /**
      *
      * @param ownerName
      */
-    public void setOwnerName(User ownerName) {
-        this.ownerName = ownerName;
-    }
-
-    /**
-     *
-     * @return ownerId
-     */
-    public User getOwnerId() {
-        return ownerId;
-    }
-
-    /**
-     *
-     * @param ownerId
-     */
-    public void setOwnerId(User ownerId) {
-        this.ownerId = ownerId;
+    public void setOwner(User owner) {
+        this.owner = owner;
     }
 
     /**

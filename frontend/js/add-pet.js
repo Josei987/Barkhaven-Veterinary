@@ -29,3 +29,4 @@ petForm.addEventListener('submit', (event) => {
     event.preventDefault();
     window.location.assign('./add-pet-success.html');
 });
+
