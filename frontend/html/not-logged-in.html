@@ -77,12 +77,18 @@
                     <li class="site-nav__item">
                         <a class="site-nav__link" href="./contact.html">Contact</a>
                     </li>
+                    <li class="site-nav__item js-auth-user is-hidden">
+                        <a class="site-nav__link" href="./dashboard.html">Account</a>
+                    </li>
                 </ul>
             </nav>
-            <div class="site-header__actions">
-                <div class="btn-group">
+            <div class="site-header__actions is-inactive">
+                <div class="btn-group js-auth-guest">
                     <a href="./login.html" class="btn btn--outline btn--sm">Login</a>
                     <a href="./signup.html" class="btn btn--sm btn--dark">Sign up</a>
+                </div>
+                <div class="btn-group js-auth-user is-hidden">
+                    <button class="btn btn--outline btn--sm js-logout" type="button">Log out</button>
                 </div>
             </div>
             <div class="site-header__controls">
@@ -111,6 +117,7 @@
     </main>
     <script src="../js/theme.js"></script>
     <script src="../js/site-nav.js"></script>
+    <script src="../js/auth.js"></script>
     <script src="../js/header.js"></script>
 </body>
 </html>
