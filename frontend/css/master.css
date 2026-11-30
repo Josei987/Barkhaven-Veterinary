@@ -585,6 +585,7 @@ h3 {font-size: 1rem;}
     color: var(--color-text);
     background-color: var(--color-surface);
     width: var(--btn-width, max-content);
+    cursor: pointer;
 }
 
 .btn--accent {
