@@ -1,3 +1,5 @@
+loginRequest("./not-logged-in.html");
+const errorBox = document.getElementById("form-error");
 const speciesSelect = document.getElementById('species');
 const breedSelect = document.getElementById('breed');
 const petForm = document.querySelector('.add-pet-form');
@@ -25,8 +27,41 @@ speciesSelect.addEventListener('change', () => {
     breedSelect.disabled = false;
 });
 
-petForm.addEventListener('submit', (event) => {
+petForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    window.location.assign('./add-pet-success.html');
+    errorBox.textContent="";
+
+    const data = {
+        petName: petForm.elements['petName'].value.trim(),
+        age: Number(petForm.elements['age'].value),
+        weight: petForm.elements['weight'].value.trim(),
+        species: selectedText(speciesSelect),
+        breed: selectedText(breedSelect),
+        gender: selectedText(petForm.elements['gender']),
+        spayedOrNeutered: selectedText(petForm.elements['alteredStatus']),
+        priorConditions: optionalValue(petForm.elements['priorConditions'].value),
+        medications: optionalValue(petForm.elements['medications'].value),
+        notes: optionalValue(petForm.elements['notes'].value)
+    };
+
+    try{
+        const response = await fetch('/api/pets' , {
+            method: "POST",
+            headers: { 'Content-type' : 'applicaiton/json'},
+            body: JSON.stringify(data)
+        });
+        
+        if(response.status === 201){
+            window.location.assign('./add-pet-success.html');
+            return;
+        }
+        if(response.status === 401){
+            window.location.href = './not-logged-in.html';
+            return;
+        }
+        errorBox.textContent = "Could not add your pet. Please check the form and try again. ";
+    } catch(error){
+        errorBox.textContent = "Could not reach the server, please try again. ";
+    }
 });
 
