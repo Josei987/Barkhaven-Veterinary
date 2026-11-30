@@ -27,6 +27,18 @@ speciesSelect.addEventListener('change', () => {
     breedSelect.disabled = false;
 });
 
+//allows for readable data in db
+//instead of golden-retriever it'll be
+//Golden Retriever
+function selectedText(select){
+    return select.selectedOptions[0].textContent;
+}
+
+function optionalValue(value){
+    const trimmed = value.trim();
+    return trimmed === '' ? null: trimmed;
+}
+
 petForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     errorBox.textContent="";
