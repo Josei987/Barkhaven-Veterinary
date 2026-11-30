@@ -5,36 +5,112 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sign in or create a Barkhaven Veterinary account to continue.">
     <title>Sign in to continue | Barkhaven Veterinary</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/master.css">
 </head>
 <body>
-    <header>
-        <div class="logo">Barkhaven</div>
-        <nav class="header-nav" aria-label="Navigation">
-            <ul class="nav-links">
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="./about.html">About</a></li>
-                <li><a href="./appointment.html">Appointment</a></li>
-                <li><a href="./renew.html">Prescriptions</a></li>
-                <li><a href="./quote.html">Quotes</a></li>
-                <li><a href="./contact.html">Contact</a></li>
-                <li><a href="./settings.html">Settings</a></li>
-            </ul>
-            <a href="./login.html" class="nav-login-bttn">Login</a>
-            <a href="./signup.html" class="nav-login-bttn">Sign Up</a>
-        </nav>
-    </header>
-    <main class="auth-prompt-page">
-        <section class="auth-prompt-content" aria-labelledby="auth-prompt-title">
-            <p class="auth-prompt-eyebrow">Barkhaven Veterinary</p>
-            <h1 id="auth-prompt-title">Thank you for Visiting Barkhaven!</h1>
-            <p class="auth-prompt-copy">Please sign in to your account to access this page. <br>New to Barkhaven? Create an account to get started.</p>
-            <div class="auth-prompt-actions">
-                <a class="auth-prompt-login" href="./login.html">Sign in</a>
-                <a class="auth-prompt-signup" href="./signup.html">Create an account</a>
+    <header class="l-header">
+        <div class="site-header l-container">
+            <div class="site-brand">
+                Barkhaven
             </div>
-        </section>
+            <nav class="site-nav" id="site-nav">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="./index.html">Home</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="./about.html">About</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <button 
+                            class="site-nav__link site-nav__dropdown-toggle" 
+                            type="button" 
+                            aria-expanded="false" 
+                            aria-controls="services-dropdown">
+                            <span>Services</span><span> + </span>
+                        </button>
+                        <div class="site-nav__dropdown is-hidden" id="services-dropdown">
+                            <div class="site-nav__dropdown-content l-container">
+                                <div class="card card--spread">
+                                    <div class="card__content">
+                                        <p class="card__title">In-clinic Care</p>
+                                        <ul class="card__text card__list card__list--columns">
+                                            <li><a>Preventative Care</a></li>
+                                            <li><a>Surgery</a></li>
+                                            <li><a>Pet Dentistry</a></li>
+                                            <li><a>Diagnostics & Imaging</a></li>
+                                            <li><a>Urgent Care</a></li>
+                                            <li><a>Technician Visits</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="btn-group">
+                                        <a class="btn btn--sm btn--primary-dark" href="./appointment.html">Book now</a>
+                                        <a class="btn btn--sm btn--transparent">Learn more →</a> 
+                                    </div>
+                                </div>
+                                <div class="card card--spread">
+                                    <div class="card__content">
+                                        <p class="card__title">Prescriptions</p>
+                                        <p class="card__text">Description text about the prescription service, keep it short</p>
+                                    </div>
+                                    
+                                    <div class="btn-group">
+                                        <a class="btn btn--sm btn--primary-dark">Refill</a>
+                                        <a class="btn btn--sm btn--outline" href="./appointment.html">Book consult</a>
+                                    </div>  
+                                </div>
+                                <div class="card card--spread">
+                                    <div class="card__content">
+                                        <p class="card__title">Anna - AI Assistant & Estimator</p>
+                                        <img>
+                                        <p class="card__text">Describe your pet's needs and get a ballpark quote in seconds.</p>
+                                    </div>
+                                    
+                                    <div class="btn-group">
+                                        <a class="btn btn--sm btn--primary-dark" href="./quote.html">Try it now</a>
+                                        <a class="btn btn--sm btn--transparent">Learn more →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="./contact.html">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="site-header__actions">
+                <div class="btn-group">
+                    <a href="./login.html" class="btn btn--outline btn--sm">Login</a>
+                    <a href="./signup.html" class="btn btn--sm btn--dark">Sign up</a>
+                </div>
+            </div>
+            <div class="site-header__controls">
+                <button
+                class="menu-toggle btn btn--transparent"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-nav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+    <main class="l-center l-center--page l-container">
+        <div class="headline headline--center">
+            <h1>Thank you for visiting Barkhaven!</h1>
+            <p class="headline__text">Please sign in to your account to access this page.<br>New to Barkhaven? Create an account to get started.</p>
+        </div>
+        <div class="btn-group btn-group--center">
+            <a class="btn btn--lg btn--primary" href="./login.html">Sign in</a>
+            <a class="btn btn--lg btn--outline" href="./signup.html">Create an account</a>
+        </div>
     </main>
     <script src="../js/theme.js"></script>
+    <script src="../js/site-nav.js"></script>
+    <script src="../js/header.js"></script>
 </body>
 </html>
