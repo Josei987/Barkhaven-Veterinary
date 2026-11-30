@@ -1,8 +1,19 @@
-async function loginRequest(redirectTo) { // in a page, put in loginRequest method passing in the redirect link want to go; gate that blocks users from accessing certain features
-    const response = await fetch("/api/auth/me"); // page checks if logged in
-    if(!response.ok) { // if not, will redirect to the link passed in
+// Returns the logged-in user, or null if nobody is logged in. Never redirects.
+async function getCurrentUser() {
+    try {
+        const response = await fetch("/api/auth/me"); // the session cookie is sent automatically
+        return response.ok ? await response.json() : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+// Gate for protected pages: pass the link to redirect to when not logged in.
+async function loginRequest(redirectTo) {
+    const user = await getCurrentUser();
+    if (!user) {
         window.location.href = redirectTo;
         return null;
     }
-    return response.json(); // if logged in, return email
+    return user;
 }

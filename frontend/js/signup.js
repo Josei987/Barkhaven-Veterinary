@@ -1,17 +1,9 @@
-const form = document.querySelector(".signup-form"); // grabbing all form inputs
-
-const errorBox = document.getElementById("form-error"); // grabbing error
+const form = document.getElementById("signup-form"); // grabbing all form inputs
+const errorBox = document.getElementById("signup-error"); // grabbing error
 
 form.addEventListener("submit", async function(event) {
 event.preventDefault(); // stops it from getting rid of everything that was input
 errorBox.textContent = ''; // clear error message
-
-const password = form.elements["password"].value;
-
-if(password !== form.elements["confirm-password"].value) {
-    errorBox.textContent = "password does not match";
-    return;
-}
 
 const data = {
     firstName: form.elements["first-name"].value,
@@ -45,3 +37,18 @@ const data = {
     errorBox.textContent = "Could not reach the server. Please try again.";
     }
 })
+
+// Check for matching passwords
+const password = document.getElementById("signup-password");
+const confirmPass = document.getElementById("confirm-password");
+
+function checkPasswordsMatch() {
+    if (confirmPass.value !== password.value) {
+        confirmPass.setCustomValidity("Passwords do not match");
+    } else {
+        confirmPass.setCustomValidity("");
+    }
+}
+
+password.addEventListener("input", checkPasswordsMatch);
+confirmPass.addEventListener("input", checkPasswordsMatch);

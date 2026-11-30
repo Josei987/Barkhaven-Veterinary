@@ -4,180 +4,267 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Barkhaven Homepage</title>
-    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="../css/master.css">
 </head>
 <body>
-    <header>
-        <div class="logo">
-            Barkhaven
+    <header class="l-header is-over-hero">
+        <div class="site-header l-container">
+            <div class="site-brand">
+                Barkhaven
+            </div>
+            <nav class="site-nav" id="site-nav">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="./index.html">Home</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="./about.html">About</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <button 
+                            class="site-nav__link site-nav__dropdown-toggle" 
+                            type="button" 
+                            aria-expanded="false" 
+                            aria-controls="services-dropdown">
+                            <span>Services</span><span> + </span>
+                        </button>
+                        <div class="site-nav__dropdown is-hidden" id="services-dropdown">
+                            <div class="site-nav__dropdown-content l-container">
+                                <div class="card card--spread">
+                                    <div class="card__content">
+                                        <p class="card__title">In-clinic Care</p>
+                                        <ul class="card__text card__list card__list--columns">
+                                            <li><a>Preventative Care</a></li>
+                                            <li><a>Surgery</a></li>
+                                            <li><a>Pet Dentistry</a></li>
+                                            <li><a>Diagnostics & Imaging</a></li>
+                                            <li><a>Urgent Care</a></li>
+                                            <li><a>Technician Visits</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="btn-group">
+                                        <a class="btn btn--sm btn--primary-dark" href="./appointment.html">Book now</a>
+                                        <a class="btn btn--sm btn--transparent">Learn more →</a> 
+                                    </div>
+                                </div>
+                                <div class="card card--spread">
+                                    <div class="card__content">
+                                        <p class="card__title">Prescriptions</p>
+                                        <p class="card__text">Description text about the prescription service, keep it short</p>
+                                    </div>
+                                    
+                                    <div class="btn-group">
+                                        <a class="btn btn--sm btn--primary-dark">Refill</a>
+                                        <a class="btn btn--sm btn--outline" href="./appointment.html">Book consult</a>
+                                    </div>  
+                                </div>
+                                <div class="card card--spread">
+                                    <div class="card__content">
+                                        <p class="card__title">Anna - AI Assistant & Estimator</p>
+                                        <img>
+                                        <p class="card__text">Describe your pet's needs and get a ballpark quote in seconds.</p>
+                                    </div>
+                                    
+                                    <div class="btn-group">
+                                        <a class="btn btn--sm btn--primary-dark" href="./quote.html">Try it now</a>
+                                        <a class="btn btn--sm btn--transparent">Learn more →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="./contact.html">Contact</a>
+                    </li>
+                    <li class="site-nav__item js-auth-user is-hidden">
+                        <a class="site-nav__link" href="./dashboard.html">Account</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="site-header__actions is-inactive">
+                <div class="btn-group js-auth-guest">
+                    <a href="./login.html" class="btn btn--outline btn--sm">Login</a>
+                    <a href="./signup.html" class="btn btn--sm btn--dark">Sign up</a>
+                </div>
+                <div class="btn-group js-auth-user is-hidden">
+                    <button class="btn btn--outline btn--sm js-logout" type="button">Log out</button>
+                </div>
+            </div>
+            <div class="site-header__controls">
+                <button
+                class="menu-toggle btn btn--transparent"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-nav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
         </div>
-        <nav class="header-nav" aria-label="Navigation">
-            <ul class="nav-links">
-                <li><a href="./index.html">Home</a></li>
-                <li><a href="./about.html">About</a></li>
-                <li><a href="./appointment.html">Appointment</a></li>
-                <li><a href="./renew.html">Prescriptions</a></li>
-                <li><a href="./quote.html">Quotes</a></li>
-                <li><a href="./contact.html">Contact</a></li>
-                <li><a href="./settings.html">Settings</a></li>
-            </ul>
-            <a href="./login.html" class="nav-login-bttn">Login</a>
-            <a href="./signup.html" class="nav-login-bttn">Sign Up</a>
-        </nav>
     </header>
+
     <main>
-        <section class="hero-section">
-            <div class="hero-content">
-                <h1 class="hero-title">Your Pet's Second Home</h1>
-                <p class="hero-sub-text">
-                    Providing the best care for your furry friends
-                </p>
-                <button class="hero-signup-bttn">Sign up</button>   
+        <section class="l-hero hero hero--home">
+            <div class="hero__content l-container">
+                <div class="hero__text">
+                    <h1 class="hero__title">Your Pet's Second Home</h1>
+                    <p class="hero__subtext">
+                        Providing the best care for your furry friends
+                    </p>    
+                </div>
+                <a href="./signup.html" class="btn btn--lg btn--accent js-auth-guest is-hidden">Sign Up</a>
+                <a href="./appointment.html" class="btn btn--lg btn--accent js-auth-user is-hidden">Book now</a>
             </div>
         </section>
-        <section class="service-info">
-            <h2 class="section-title">Everything Your Pet Needs to Thrive</h2>
-            <!-- first swiper -->
-            <div class="carousel-frame">
-                <div class="container swiper">
-                    <div class="card-list swiper-wrapper">
-                    <div class="card swiper-slide">
-                        <div class="card-image">
-                            <img src="../assets/images/dog3.jpg" alt="place holder image">
-                        </div>
-                        <div class="card-content">
-                            <h3 class="card-title">
-                                Appointments
-                            </h3>
-                            <p class="card-text">
-                                Want to schedule a visit? Our online booking system makes it easy to pick a day and time that works for you!
-                            </p>
-                            <footer>
-                                <a class="card-bttn">Read more</a>
-                            </footer>
+        <section class="l-container l-section">
+            <div class="headline headline--center">
+                <h2 class="headline__title">Everything Your Pet Needs to Thrive</h2>
+                <p class="headline__text">From routine check-ups to urgent care, our team is here for every stage of your pet's life.</p>
+            </div>
+            <div class="carousel">
+                <div class="carousel__viewport swiper js-carousel">
+                    <div class="swiper-wrapper">
+                    <div class="carousel__slide swiper-slide">
+                        <div class="card card--spread">
+                            <div class="card__content">
+                                <img class="media-cover media-cover--wide media-cover--rounded" src="../assets/images/dog3.jpg" alt="place holder image">
+                                <p class="card__title">Preventative Care</p>
+                                <p class="card__text">Routine exams, vaccinations and parasite control to keep your pet healthy year-round.</p>
+                            </div>
+                            <div class="btn-group">
+                                <a class="btn btn--sm btn--transparent" href="./appointment.html">Learn more →</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="card swiper-slide">
-                        <div class="card-image">
-                            <img src="../assets/images/cat2.jpg" alt="place holder image">
-                        </div>
-                        <div class="card-content">
-                            <h3 class="card-title">
-                                Get a Quote
-                            </h3>
-                            <p class="card-text">
-                                The docotr is in! Our state of the art AI-Powered vet agent can provide you with a quote for your pet's needs. Get an estimate for your pet's care in just a few clicks.
-                            </p>
-                            <footer>
-                                <a class="card-bttn">Read more</a>
-                            </footer>
+                    <div class="carousel__slide swiper-slide">
+                        <div class="card card--spread">
+                            <div class="card__content">
+                                <img class="media-cover media-cover--wide media-cover--rounded" src="../assets/images/cat2.jpg" alt="place holder image">
+                                <p class="card__title">Surgery</p>
+                                <p class="card__text">Safe, carefully monitored procedures from routine spays to more complex operations.</p>
+                            </div>
+                            <div class="btn-group">
+                                <a class="btn btn--sm btn--transparent" href="./appointment.html">Learn more →</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="card swiper-slide">
-                        <div class="card-image">
-                            <img src="../assets/images/dog2.jpg" alt="place holder image">
-                        </div>
-                        <div class="card-content">
-                            <h3 class="card-title">
-                                Renew Prescriptions
-                            </h3>
-                            <p class="card-text">
-                                Need to refill your pet's prescription? Our online system makes it easy to manage and order medications for your furry friend.
-                            </p>
-                            <footer>
-                                <a class="card-bttn">Read more</a>
-                            </footer>
+                    <div class="carousel__slide swiper-slide">
+                        <div class="card card--spread">
+                            <div class="card__content">
+                                <img class="media-cover media-cover--wide media-cover--rounded" src="../assets/images/dog2.jpg" alt="place holder image">
+                                <p class="card__title">Pet Dentistry</p>
+                                <p class="card__text">Cleanings, extractions and oral exams to protect your pet's teeth and overall health.</p>
+                            </div>
+                            <div class="btn-group">
+                                <a class="btn btn--sm btn--transparent" href="./appointment.html">Learn more →</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="card swiper-slide">
-                        <div class="card-image">
-                            <img src="../assets/images/dog1.jpg" alt="place holder image">
-                        </div>
-                        <div class="card-content">
-                            <h3 class="card-title">
-                                View Your Records
-                            </h3>
-                            <p class="card-text">
-                                Have you seen us before? Log in to view your pet's medical records, vaccination history, and more. Keep track of your pet's health with ease.
-                            </p>
-                            <footer>
-                                <a class="card-bttn">Read more</a>
-                            </footer>
+                    <div class="carousel__slide swiper-slide">
+                        <div class="card card--spread">
+                            <div class="card__content">
+                                <img class="media-cover media-cover--wide media-cover--rounded" src="../assets/images/dog1.jpg" alt="place holder image">
+                                <p class="card__title">Diagnostics &amp; Imaging</p>
+                                <p class="card__text">On-site lab work and imaging so we can find answers quickly and plan the right care.</p>
+                            </div>
+                            <div class="btn-group">
+                                <a class="btn btn--sm btn--transparent" href="./appointment.html">Learn more →</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="card swiper-slide">
-                        <div class="card-image">
-                            <img src="../assets/images/cat1.jpg" alt="place holder image">
+                    <div class="carousel__slide swiper-slide">
+                        <div class="card card--spread">
+                            <div class="card__content">
+                                <img class="media-cover media-cover--wide media-cover--rounded" src="../assets/images/cat1.jpg" alt="place holder image">
+                                <p class="card__title">Urgent Care</p>
+                                <p class="card__text">Prompt treatment for sudden illness and injuries when your pet can't wait for a routine visit.</p>
+                            </div>
+                            <div class="btn-group">
+                                <a class="btn btn--sm btn--transparent" href="./appointment.html">Learn more →</a>
+                            </div>
                         </div>
-                        <div class="card-content">
-                            <h3 class="card-title">
-                                Get in Contact
-                            </h3>
-                            <p class="card-text">
-                                Have a question or concern? Our team is here to help. Reach out to us through our contact form or give us a call. We're always happy to assist you and your pet.
-                            </p>
-                            <footer>
-                                <a class="card-bttn">Read more</a>
-                            </footer>
+                    </div>
+                    <div class="carousel__slide swiper-slide">
+                        <div class="card card--spread">
+                            <div class="card__content">
+                                <img class="media-cover media-cover--wide media-cover--rounded" src="../assets/images/dog4.jpg" alt="place holder image">
+                                <p class="card__title">Technician Visits</p>
+                                <p class="card__text">Quick, low-stress visits for nail trims, weight checks, injections and follow-up care.</p>
+                            </div>
+                            <div class="btn-group">
+                                <a class="btn btn--sm btn--transparent" href="./appointment.html">Learn more →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel__slide swiper-slide">
+                        <div class="card card--spread">
+                            <div class="card__content">
+                                <img class="media-cover media-cover--wide media-cover--rounded" src="../assets/images/cat3.jpg" alt="place holder image">
+                                <p class="card__title">AI Estimator</p>
+                                <p class="card__text">Describe your pet's needs and get a ballpark quote for their care in just a few clicks.</p>
+                            </div>
+                            <div class="btn-group">
+                                <a class="btn btn--sm btn--transparent" href="./quote.html">Learn more →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel__slide swiper-slide">
+                        <div class="card card--spread">
+                            <div class="card__content">
+                                <img class="media-cover media-cover--wide media-cover--rounded" src="../assets/images/dog5.jpg" alt="place holder image">
+                                <p class="card__title">Prescriptions</p>
+                                <p class="card__text">Request refills online and pick up your pet's medications without the extra trip.</p>
+                            </div>
+                            <div class="btn-group">
+                                <a class="btn btn--sm btn--transparent" href="./renew.html">Learn more →</a>
+                            </div>
                         </div>
                     </div>
                     </div>
                 </div>
-                <div class="swiper-pagination"></div>
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
+                <div class="swiper-pagination js-carousel-pagination"></div>
+                <div class="swiper-button-prev js-carousel-prev"></div>
+                <div class="swiper-button-next js-carousel-next"></div>
             </div>
         </section>
-        <!-- <blockquote>"BarkHaven has been a lifesaver! My dog loves it here."</blockquote>
-            <blockquote>"The staff is amazing and truly cares about the pets."</blockquote> -->
-        <section class="testimonial">
-            <h2 class="testimonial-title">What&nbsp;Our Clients&nbsp;Say</h2>
-            <!-- second swiper -->
-            <div class="testimonial swiper">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <p class="quote">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt veniam error earum eaque officiis temporibus 
-                            incidunt blanditiis vero necessitatibus sed totam natus neque commodi id magni fugiat ipsum, doloremque sit?
-                        </p>
-                        <footer>
-                            <img class="testimonial-img" src="../assets/images/default-profile.jpg">
-                            <div class="testimonial-profile">
-                               <span>FirstName&nbsp;LastName</span>
-                               <p>credibility</p>
-                            </div>
-                        </footer>
+        <section class="l-container l-section">
+            <div class="headline headline--center">
+                <h2 class="headline__title">What Our Clients Say</h2>
+            </div>
+            <div class="l-grid">
+            <div class="card card--spread">
+                <blockquote class="card__text">"BarkHaven has been a lifesaver! My dog loves it here."</blockquote>
+                <footer class="card__author">
+                    <img class="media-cover media-cover--circle" src="../assets/images/default-profile.jpg" alt="">
+                    <div>
+                        <p class="card__title">Firstname Lastname</p>
+                        <p class="card__text">Credibility</p>
                     </div>
-                    <div class="swiper-slide">
-                        <p class="quote">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt veniam error earum eaque officiis temporibus 
-                            incidunt blanditiis vero necessitatibus sed totam natus neque commodi id magni fugiat ipsum, doloremque sit?
-                        </p>
-                        <footer>
-                            <img class="testimonial-img" src="../assets/images/default-profile.jpg">
-                            <div class="testimonial-profile">
-                               <span>FirstName&nbsp;LastName</span>
-                               <p>credibility</p>
-                            </div>
-                        </footer>
+                </footer>
+            </div>
+            <div class="card card--spread">
+                <blockquote class="card__text">"The staff is amazing and truly cares about the pets."</blockquote>
+                <footer class="card__author">
+                    <img class="media-cover media-cover--circle" src="../assets/images/default-profile.jpg" alt="">
+                    <div>
+                        <p class="card__title">Firstname Lastname</p>
+                        <p class="card__text">Credibility</p>
                     </div>
-                    <div class="swiper-slide">
-                        <p class="quote">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt veniam error earum eaque officiis temporibus 
-                            incidunt blanditiis vero necessitatibus sed totam natus neque commodi id magni fugiat ipsum, doloremque sit?
-                        </p>
-                        <footer>
-                            <img class="testimonial-img" src="../assets/images/default-profile.jpg">
-                            <div class="testimonial-profile">
-                               <span>FirstName&nbsp;LastName</span>
-                               <p>credibility</p>
-                            </div>
-                        </footer>
+                </footer>
+            </div>
+            <div class="card card--spread">
+                <blockquote class="card__text">"Booking was easy, and my cat came home happy and healthy."</blockquote>
+                <footer class="card__author">
+                    <img class="media-cover media-cover--circle" src="../assets/images/default-profile.jpg" alt="">
+                    <div>
+                        <p class="card__title">Firstname Lastname</p>
+                        <p class="card__text">Credibility</p>
                     </div>
-                </div>
-                <div class="testimonial swiper-button-prev"></div>
-                <div class="testimonial swiper-button-next"></div>
+                </footer>
+            </div>
             </div>
         </section>
         <section class="call-to-action">
@@ -192,5 +279,8 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script src="../js/swiper-script.js"></script>
     <script src="../js/theme.js"></script>
+    <script src="../js/site-nav.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/header.js"></script>
 </body>
 </html>

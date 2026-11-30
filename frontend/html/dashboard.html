@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User dashboard | Barkhaven Veterinary</title>
+    <link rel="stylesheet" href="../css/master.css">
+</head>
+<body>
+    <header class="l-header">
+        <div class="site-header l-container">
+            <div class="site-brand">
+                Barkhaven
+            </div>
+            <nav class="site-nav" id="site-nav">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="./index.html">Home</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="./about.html">About</a>
+                    </li>
+                    <li class="site-nav__item">
+                        <button 
+                            class="site-nav__link site-nav__dropdown-toggle" 
+                            type="button" 
+                            aria-expanded="false" 
+                            aria-controls="services-dropdown">
+                            <span>Services</span><span> + </span>
+                        </button>
+                        <div class="site-nav__dropdown is-hidden" id="services-dropdown">
+                            <div class="site-nav__dropdown-content l-container">
+                                <div class="card card--spread">
+                                    <div class="card__content">
+                                        <p class="card__title">In-clinic Care</p>
+                                        <ul class="card__text card__list card__list--columns">
+                                            <li><a>Preventative Care</a></li>
+                                            <li><a>Surgery</a></li>
+                                            <li><a>Pet Dentistry</a></li>
+                                            <li><a>Diagnostics & Imaging</a></li>
+                                            <li><a>Urgent Care</a></li>
+                                            <li><a>Technician Visits</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="btn-group">
+                                        <a class="btn btn--sm btn--primary-dark" href="./appointment.html">Book now</a>
+                                        <a class="btn btn--sm btn--transparent">Learn more →</a> 
+                                    </div>
+                                </div>
+                                <div class="card card--spread">
+                                    <div class="card__content">
+                                        <p class="card__title">Prescriptions</p>
+                                        <p class="card__text">Description text about the prescription service, keep it short</p>
+                                    </div>
+                                    
+                                    <div class="btn-group">
+                                        <a class="btn btn--sm btn--primary-dark">Refill</a>
+                                        <a class="btn btn--sm btn--outline" href="./appointment.html">Book consult</a>
+                                    </div>  
+                                </div>
+                                <div class="card card--spread">
+                                    <div class="card__content">
+                                        <p class="card__title">Anna - AI Assistant & Estimator</p>
+                                        <img>
+                                        <p class="card__text">Describe your pet's needs and get a ballpark quote in seconds.</p>
+                                    </div>
+                                    
+                                    <div class="btn-group">
+                                        <a class="btn btn--sm btn--primary-dark" href="./quote.html">Try it now</a>
+                                        <a class="btn btn--sm btn--transparent">Learn more →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="site-nav__item">
+                        <a class="site-nav__link" href="./contact.html">Contact</a>
+                    </li>
+                    <li class="site-nav__item js-auth-user is-hidden">
+                        <a class="site-nav__link" href="./dashboard.html">Account</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="site-header__actions is-inactive">
+                <div class="btn-group js-auth-guest">
+                    <a href="./login.html" class="btn btn--outline btn--sm">Login</a>
+                    <a href="./signup.html" class="btn btn--sm btn--dark">Sign up</a>
+                </div>
+                <div class="btn-group js-auth-user is-hidden">
+                    <button class="btn btn--outline btn--sm js-logout" type="button">Log out</button>
+                </div>
+            </div>
+            <div class="site-header__controls">
+                <button
+                class="menu-toggle btn btn--transparent"
+                type="button"
+                aria-expanded="false"
+                aria-controls="site-nav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+    <main class="l-center l-center--page l-container">
+        <div class="headline headline--center">
+            <h1 class="headline__title">User dashboard</h1>
+        </div>
+        <div class="btn-group btn-group--center">
+            <a href="./add-pet.html" class="btn btn--accent">Add a Pet</a>
+            <a href="./appointment.html" class="btn btn--primary-dark">Book an Appointment</a>
+            <a href="./renew.html" class="btn btn--outline">Renew Prescriptions</a>
+            <a href="./settings.html" class="btn btn--outline">Settings</a>
+        </div>
+    </main>
+    <script src="../js/theme.js"></script>
+    <script src="../js/site-nav.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
