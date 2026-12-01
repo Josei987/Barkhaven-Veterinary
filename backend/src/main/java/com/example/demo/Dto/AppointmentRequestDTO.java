@@ -1,8 +1,6 @@
 package com.example.demo.Dto;
 
-import com.example.demo.Entity.Appointment;
 import com.example.demo.Entity.ApptType;
-import com.example.demo.Entity.ApptStatus;
 import com.example.demo.Entity.Vet;
 import java.time.LocalDate;
 import java.time.LocalTime;
