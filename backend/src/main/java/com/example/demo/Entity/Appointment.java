@@ -9,6 +9,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.EnumType;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.FetchType;
 
 /**
  * Entity class representing appointments in the system.
@@ -19,22 +22,15 @@ public class Appointment { // generate appointment id with random
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long apptID;
+    private Long apptId;
 
-    @Column (nullable = false)
-    private String ownerName;
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn (name = "pet_id", nullable = false)
+    private Pet pet;
 
-    @Column (nullable = false)
-    private String petName;
-    
-    @Column (nullable = false)
-    private String petBreed;
-    
-    @Column (nullable = false)
-    private String phoneNumber;
-    
-    @Column (nullable = false)
-    private String email;
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn (name = "owner_id", nullable = false)
+    private User user;
     
     @Column (nullable = false)
     private LocalDate date;
@@ -47,9 +43,6 @@ public class Appointment { // generate appointment id with random
 
     @Enumerated(EnumType.STRING)
     private ApptStatus status;
-
-    @Enumerated(EnumType.STRING)
-    private PetType petType;
 
     @Enumerated(EnumType.STRING)
     private ApptType apptType;
@@ -75,82 +68,34 @@ public class Appointment { // generate appointment id with random
 
     /**
      *
-     * @return String
+     * @return Pet
      */
-    public String getOwnerName() {
-        return ownerName;
+    public Pet getPet() {
+        return pet;
     }
 
     /**
      *
-     * @param ownerName
+     * @param pet
      */
-    public void setOwnerName(String ownerName) {
-        this.ownerName = ownerName;
+    public void setPet(Pet pet) {
+        this.pet = pet;
     }
 
     /**
      *
-     * @return String
+     * @return User
      */
-    public String getPetName() {
-        return petName;
+    public User getUser() {
+        return user;
     }
 
     /**
      *
-     * @param petName
+     * @param user
      */
-    public void setPetName(String petName) {
-        this.petName = petName;
-    }
-
-    /**
-     *
-     * @return String
-     */
-    public String getPetBreed() {
-        return petBreed;
-    }
-
-    /**
-     *
-     * @param petBreed
-     */
-    public void setPetBreed(String petBreed) {
-        this.petBreed = petBreed;
-    }
-
-    /**
-     *
-     * @return String
-     */
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    /**
-     *
-     * @param phoneNumber
-     */
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
-    /**
-     *
-     * @return String
-     */
-    public String getEmail() {
-        return email;
-    }
-
-    /**
-     *
-     * @param email
-     */
-    public void setEmail(String email) {
-        this.email = email;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     /**
@@ -216,23 +161,7 @@ public class Appointment { // generate appointment id with random
     public void setStatus(ApptStatus status) {
         this.status = status;
     }
-
-    /**
-     *
-     * @return PetType
-     */
-    public PetType getPetType() {
-        return petType;
-    }
-
-    /**
-     *
-     * @param petType
-     */
-    public void setPetType(PetType petType) {
-        this.petType = petType;
-    }
-
+    
     /**
      *
      * @return ApptType
