@@ -62,8 +62,8 @@ public class Appointment { // generate appointment id with random
      *
      * @param apptID
      */
-    public void setApptID(Long apptID) {
-        this.apptID = apptID;
+    public void setApptID(Long apptId) {
+        this.apptId = apptId;
     }
 
     /**
@@ -161,7 +161,7 @@ public class Appointment { // generate appointment id with random
     public void setStatus(ApptStatus status) {
         this.status = status;
     }
-    
+
     /**
      *
      * @return ApptType
