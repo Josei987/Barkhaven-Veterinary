@@ -39,7 +39,7 @@ public class AppointmentService {
      * @return Appointment
      */
     @Transactional 
-    public AppointmentResponseDTO createAppontment(AppointmentRequestDTO dto, String ownerEmail) { // create appointment, runs table
+    public AppointmentResponseDTO createAppointment(AppointmentRequestDTO dto, String ownerEmail) { // create appointment, runs table
         //checks if the user selected a pet when scheduling appoinment
         if (dto.getPetId() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A pet must be selected.");
