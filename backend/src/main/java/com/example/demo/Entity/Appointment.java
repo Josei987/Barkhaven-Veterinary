@@ -54,8 +54,8 @@ public class Appointment { // generate appointment id with random
      *
      * @return Long
      */
-    public Long getApptID() {
-        return apptID;
+    public Long getApptId() {
+        return apptId;
     }
 
     /**
